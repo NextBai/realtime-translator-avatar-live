@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    name: 語言契約測試（torch-free）
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 只裝 pytest：app/languages.py 是純標準庫，測試不需要 Flask，
+      # 也不需要 google-genai 或任何 API 金鑰。
+      - name: 安裝最小依賴
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest
+
+      - name: 語法編譯檢查
+        run: python -m compileall -q app run.py scripts
+
+      - name: 契約測試
+        run: python -m pytest tests -q
