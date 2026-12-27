@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, maintenance/socketio-compat]
   pull_request:
   workflow_dispatch:
 
@@ -21,13 +21,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      # 只裝 pytest：app/languages.py 是純標準庫，測試不需要 Flask，
-      # 也不需要 google-genai 或任何 API 金鑰。
       - name: 安裝最小依賴
         run: |
           python -m pip install --upgrade pip
           python -m pip install pytest
 
+      - name: Install Socket.IO dependencies
+        run: |
+          grep -Ei '^(flask|flask-socketio|python-socketio|python-engineio|werkzeug|eventlet)==' requirements.txt > "$RUNNER_TEMP/socket.txt"
+          python -m pip install -r "$RUNNER_TEMP/socket.txt"
       - name: 語法編譯檢查
         run: python -m compileall -q app run.py scripts
 
