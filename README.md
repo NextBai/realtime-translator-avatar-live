@@ -4,6 +4,12 @@
 
 ![Avatar Live UI](docs/avatar-ui-mobile.png)
 
+## 引用與重現
+
+Lawrence Bai (2026). *Avatar Live: Real-time multilingual speech translation (source code edition)*, v0.1.0. Zenodo. [DOI 10.5281/zenodo.25675243](https://doi.org/10.5281/zenodo.25675243)
+
+[GitHub 發行頁](https://github.com/NextBai/realtime-translator-avatar-live/releases/tag/v0.1.0)提供完整專案與獨立程式碼包。Zenodo 典藏版不含角色照片、截圖與開發工具。解壓後可執行 24 項離線測試，實際翻譯另需 Gemini Live 存取權。
+
 ## ✨ 特色
 
 | 功能 | 說明 |

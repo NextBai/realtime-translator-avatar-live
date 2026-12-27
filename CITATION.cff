@@ -1,9 +1,13 @@
 cff-version: 1.2.0
-message: "Please cite this software if you use it in your work."
+message: "Please cite the archived source edition. The DOI excludes avatar images and screenshots."
 type: software
-title: "Avatar Live: Real-time multilingual speech translation"
+title: "Avatar Live: Real-time multilingual speech translation (source code edition)"
 authors:
   - family-names: Bai
     given-names: Lawrence
+    orcid: "https://orcid.org/0009-0006-3031-2373"
+version: "0.1.0"
+date-released: "2026-12-27"
+doi: "10.5281/zenodo.25675243"
 repository-code: "https://github.com/NextBai/realtime-translator-avatar-live"
 license: MIT
